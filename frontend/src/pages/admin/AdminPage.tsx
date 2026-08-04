@@ -34,7 +34,6 @@ type CareerFormData = z.infer<typeof careerSchema>
 
 const subjectSchema = z.object({
   name: z.string().min(1, 'El nombre es requerido'),
-  code: z.string().min(1, 'El código es requerido'),
   description: z.string().optional().nullable(),
   career: z.string().min(1, 'La carrera es requerida'),
 })
@@ -172,8 +171,8 @@ export default function AdminPage() {
     setEditSubject(subject || null)
     subjectForm.reset(
       subject
-        ? { name: subject.name, code: subject.code, description: subject.description, career: String(subject.career) }
-        : { name: '', code: '', description: '', career: '' }
+        ? { name: subject.name, description: subject.description, career: String(subject.career) }
+        : { name: '', description: '', career: '' }
     )
     setShowSubjectModal(true)
   }
@@ -226,7 +225,7 @@ export default function AdminPage() {
               ) : (
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {careers.map((career: Career) => (
-                    <Card key={career.id}>
+                    <Card dark key={career.id}>
                       <div className="flex items-start justify-between">
                         <div>
                           <h3 className="font-semibold text-[#F5F7FA]">{career.name}</h3>
@@ -237,12 +236,12 @@ export default function AdminPage() {
                             <Edit className="h-4 w-4" />
                           </Button>
                           <Button variant="ghost" size="icon" onClick={() => setDeleteCareerId(career.id)}>
-                            <Trash2 className="h-4 w-4 text-red-500" />
+                            <Trash2 className="h-4 w-4 text-red-400" />
                           </Button>
                         </div>
                       </div>
                       <p className="mt-2 text-sm text-[#94A3B8]">{career.description}</p>
-                      <Badge className={`mt-2 ${career.is_active ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`}>
+                      <Badge className={`mt-2 ${career.is_active ? 'bg-[rgba(34,197,94,.15)] text-[#4ADE80]' : 'bg-[rgba(239,68,68,.15)] text-[#F87171]'}`}>
                         {career.is_active ? 'Activa' : 'Inactiva'}
                       </Badge>
                     </Card>
@@ -262,7 +261,7 @@ export default function AdminPage() {
               ) : (
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {subjects.map((subject: Subject) => (
-                    <Card key={subject.id}>
+                    <Card dark key={subject.id}>
                       <div className="flex items-start justify-between">
                         <div>
                           <h3 className="font-semibold text-[#F5F7FA]">{subject.name}</h3>
@@ -273,7 +272,7 @@ export default function AdminPage() {
                         </Button>
                       </div>
                       <p className="mt-2 text-sm text-[#94A3B8]">{subject.description}</p>
-                      <Badge className={`mt-2 ${subject.is_active ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`}>
+                      <Badge className={`mt-2 ${subject.is_active ? 'bg-[rgba(34,197,94,.15)] text-[#4ADE80]' : 'bg-[rgba(239,68,68,.15)] text-[#F87171]'}`}>
                         {subject.is_active ? 'Activa' : 'Inactiva'}
                       </Badge>
                     </Card>
@@ -293,12 +292,12 @@ export default function AdminPage() {
               ) : (
                 <div className="space-y-3">
                   {announcements.map((ann: Announcement) => (
-                    <Card key={ann.id}>
+                    <Card dark key={ann.id}>
                       <div className="flex items-start justify-between">
                         <div>
                           <div className="flex items-center gap-2">
                             <h3 className="font-semibold text-[#F5F7FA]">{ann.title}</h3>
-                            {ann.is_published && <Badge className="bg-green-100 text-green-800">Publicado</Badge>}
+                            {ann.is_published && <Badge className="bg-[rgba(34,197,94,.15)] text-[#4ADE80]">Publicado</Badge>}
                           </div>
                           <p className="mt-1 text-sm text-[#94A3B8]">{ann.content}</p>
                           <div className="mt-2 flex items-center gap-3 text-xs text-[#64748B]">
@@ -311,7 +310,7 @@ export default function AdminPage() {
                             <Edit className="h-4 w-4" />
                           </Button>
                           <Button variant="ghost" size="icon" onClick={() => setDeleteAnnouncementId(ann.id)}>
-                            <Trash2 className="h-4 w-4 text-red-500" />
+                            <Trash2 className="h-4 w-4 text-red-400" />
                           </Button>
                         </div>
                       </div>
@@ -362,7 +361,6 @@ export default function AdminPage() {
       >
         <form onSubmit={subjectForm.handleSubmit((data) => subjectMutation.mutate(data))} className="space-y-4">
           <Input dark label="Nombre" error={subjectForm.formState.errors.name?.message} {...subjectForm.register('name')} />
-          <Input dark label="Código" error={subjectForm.formState.errors.code?.message} {...subjectForm.register('code')} />
           <div>
             <label className="mb-1.5 block text-sm font-medium text-[#F5F7FA]">Descripción</label>
             <textarea

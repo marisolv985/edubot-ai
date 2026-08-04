@@ -113,6 +113,20 @@ class SubjectViewSet(viewsets.ModelViewSet):
     permission_classes = [IsAdminOrReadOnly]
     pagination_class = None
 
+    def perform_create(self, serializer):
+        name = serializer.validated_data.get('name', '')
+        words = name.split()[:3]
+        code = ''.join(w[0].upper() for w in words if w)
+        career = serializer.validated_data.get('career')
+        prefix = career.code if career else 'GEN'
+        base_code = f'{prefix}-{code}'
+        count = Subject.objects.filter(code__startswith=base_code).count()
+        if count > 0:
+            code = f'{base_code}{count + 1}'
+        else:
+            code = base_code
+        serializer.save(code=code)
+
     @action(detail=True, methods=['post'], permission_classes=[IsAdmin])
     def toggle_active(self, request, pk=None):
         subject = self.get_object()
